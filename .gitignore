@@ -1,0 +1,10 @@
+datasets/
+checkpoints/
+logs/
+runs/
+__pycache__/
+*.pyc
+*.pth
+*.pt
+*.npz
+*.mp4

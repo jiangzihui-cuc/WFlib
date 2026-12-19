@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+dataset=${1:-CW}
+
+python -u exp/train.py --dataset ${dataset} --model TMWF --device cpu --num_tabs 1 \
+  --feature DIR --seq_len 30720 --train_epochs 30 --batch_size 80 \
+  --learning_rate 5e-4 --optimizer Adam \
+  --eval_metrics Accuracy Precision Recall F1-score --save_metric F1-score --save_name max_f1
+python -u exp/test.py --dataset ${dataset} --model TMWF --device cpu --num_tabs 1 \
+  --feature DIR --seq_len 30720 --batch_size 64 \
+  --eval_metrics Accuracy Precision Recall F1-score --load_name max_f1

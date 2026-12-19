@@ -1,0 +1,7 @@
+datasets/
+runs/
+__pycache__/
+*.pyc
+*.pt
+*.npz
+*.mp4
